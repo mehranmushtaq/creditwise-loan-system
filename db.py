@@ -44,14 +44,14 @@ def _py(v):
 @st.cache_resource
 def get_engine():
 
-    # First try Railway environment variables
+    
     host = os.getenv("MYSQLHOST")
     port = os.getenv("MYSQLPORT")
     user = os.getenv("MYSQLUSER")
     password = os.getenv("MYSQLPASSWORD")
     database = os.getenv("MYSQLDATABASE")
 
-    # Fall back to local Streamlit secrets
+    
     if not all([host, user, password, database]):
         s = st.secrets["mysql"]
         host = s["host"]
